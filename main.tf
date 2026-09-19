@@ -10,10 +10,10 @@ locals {
  *****************************************/
 resource "google_compute_subnetwork" "subnetwork" {
 
-  for_each                   = local.subnets
-  name                       = each.value.subnet_name
-  ip_cidr_range              = each.value.subnet_ip
-  region                     = each.value.subnet_region
+  for_each      = local.subnets
+  name          = each.value.subnet_name
+  ip_cidr_range = each.value.subnet_ip
+  region        = each.value.subnet_region
 
   dynamic "log_config" {
     for_each = coalesce(lookup(each.value, "subnet_flow_logs", null), false) ? [{
@@ -31,10 +31,12 @@ resource "google_compute_subnetwork" "subnetwork" {
       metadata_fields      = log_config.value.metadata == "CUSTOM_METADATA" ? log_config.value.metadata_fields : null
     }
   }
-  
-  network     = var.network_name
-  project     = var.project_id
-  description = lookup(each.value, "description", null)
+
+  network                    = var.network_name
+  project                    = var.project_id
+  description                = lookup(each.value, "description", null)
+  private_ip_google_access   = lookup(each.value, "subnet_private_access", true)
+  private_ipv6_google_access = lookup(each.value, "subnet_private_ipv6_access", null)
   dynamic "secondary_ip_range" {
     for_each = contains(keys(var.secondary_ranges), each.value.subnet_name) == true ? var.secondary_ranges[each.value.subnet_name] : []
 

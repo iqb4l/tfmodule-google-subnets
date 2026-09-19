@@ -13,7 +13,7 @@ variable "subnets" {
     subnet_name                      = string
     subnet_ip                        = string
     subnet_region                    = string
-    subnet_private_access            = optional(string, "false")
+    subnet_private_access            = optional(bool, true)
     subnet_private_ipv6_access       = optional(string)
     subnet_flow_logs                 = optional(string, "false")
     subnet_flow_logs_interval        = optional(string, "INTERVAL_5_SEC")

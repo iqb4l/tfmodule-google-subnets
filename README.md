@@ -192,7 +192,7 @@ module "enterprise_subnets" {
 | subnet_name | Name of the subnet | `string` | n/a | yes |
 | subnet_ip | IP CIDR range for the subnet | `string` | n/a | yes |
 | subnet_region | Region where the subnet will be created | `string` | n/a | yes |
-| subnet_private_access | Enable Private Google Access | `string` | `"false"` | no |
+| subnet_private_access | Enable Private Google Access (defaults to true for secure private access to Google APIs) | `bool` | `true` | no |
 | subnet_private_ipv6_access | IPv6 access type for private Google access | `string` | `null` | no |
 | subnet_flow_logs | Enable VPC Flow Logs | `string` | `"false"` | no |
 | subnet_flow_logs_interval | Aggregation interval for flow logs | `string` | `"INTERVAL_5_SEC"` | no |
